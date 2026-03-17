@@ -1,0 +1,54 @@
+Pig and Hive Queries on Sample Dataset
+
+Sample Dataset: employees
+Fields: id, name, department, salary
+
+Pig Queries:
+
+1. Load Data:
+employees = LOAD 'employees.csv' USING PigStorage(',') 
+AS (id:int, name:chararray, department:chararray, salary:int);
+
+2. Filter High Salary:
+high_salary = FILTER employees BY salary > 50000;
+
+3. Group by Department:
+grouped = GROUP employees BY department;
+
+4. Average Salary:
+avg_salary = FOREACH grouped GENERATE group, AVG(employees.salary);
+
+5. Display:
+DUMP avg_salary;
+
+Explanation:
+Pig is used for data flow processing. It loads data, filters, groups, and performs aggregation using a scripting approach.
+
+Hive Queries:
+
+1. Create Table:
+CREATE TABLE employees (
+    id INT,
+    name STRING,
+    department STRING,
+    salary INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
+
+2. Load Data:
+LOAD DATA INPATH 'employees.csv' INTO TABLE employees;
+
+3. Select All:
+SELECT * FROM employees;
+
+4. Filter:
+SELECT * FROM employees WHERE salary > 50000;
+
+5. Group and Average:
+SELECT department, AVG(salary) 
+FROM employees 
+GROUP BY department;
+
+Explanation:
+Hive uses SQL-like queries (HiveQL) to analyze large datasets stored in Hadoop.

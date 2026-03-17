@@ -1,0 +1,14 @@
+Basic Linux Commands with Description
+
+1. pwd - Prints the current working directory.
+2. ls - Lists files and directories in the current directory.
+3. cd - Changes the current directory.
+4. mkdir - Creates a new directory.
+5. rmdir - Removes an empty directory.
+6. rm - Deletes files or directories.
+7. cp - Copies files or directories.
+8. mv - Moves or renames files or directories.
+9. touch - Creates a new empty file.
+10. cat - Displays file content.
+11. echo - Prints text to the terminal or into a file.
+12. grep - Searches for a pattern in files.
